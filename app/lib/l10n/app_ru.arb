@@ -805,7 +805,7 @@
     "reversibleContraceptiveEntrySheet_logReversibleContraceptiveDetails": "Log Contraceptive Details",
     "sanitaryEntrySheet_logSanitaryProduct": "Log Sanitary Product",
     "sanitaryEntrySheet_setReminderDuration": "Set Reminder Duration",
-    "sanitaryEntrySheet_maxDuration": "Max Duration: {hours} hours",
+    "sanitaryEntrySheet_maxDuration": "Максимум: {hours} ч",
     "@sanitaryEntrySheet_maxDuration": {
         "description": "Label showing the maximum duration for the selected sanitary product type.",
         "placeholders": {
@@ -814,8 +814,8 @@
             }
         }
     },
-    "sanitaryEntrySheet_futureLogTimeError": "Log time cannot be in the future.",
-    "sanitaryEntrySheet_pastReminderTimeError": "Reminder end time cannot be in the past.",
+    "sanitaryEntrySheet_futureLogTimeError": "Невозможно сделать запись заранее.",
+    "sanitaryEntrySheet_pastReminderTimeError": "Невозможно поставить напоминание в прошлом.",
     "periodPredictionCircle_days": "{count, plural, one {День} few {Дня} many {Дней} =1{День} other{Дней}}",
     "@periodPredictionCircle_days": {
         "description": "A label showing the total number of days until period is due.",
