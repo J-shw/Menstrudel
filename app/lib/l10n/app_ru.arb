@@ -545,12 +545,12 @@
     "settingsScreen_currentDuration": "Current Duration",
     "settingsScreen_durationInDays": "Duration (Days)",
     "settingsScreen_LoggingScreen": "Logging",
-    "settingsScreen_enableLoggingReminders": "Enable Logging Reminders",
-    "settingsScreen_loggingReminderDescription": "If you log a day with flow, you will receive a notification the following day to log your status.",
-    "settingsScreen_loggingReminderTime": "Logging Reminder Time",
-    "settingsScreen_defaultSymptoms": "Default Symptoms",
-    "settingsScreen_defaultSymptomsSubtitle": "These are always available when logging new periods.\nTap an existing symptom to delete or '+' to add a new one.",
-    "settingsScreen_deleteDefaultSymptomQuestion": "Delete '{symptom}'?",
+    "settingsScreen_enableLoggingReminders": "Напоминания о записях",
+    "settingsScreen_loggingReminderDescription": "Если отметить день с выделениями, на следующий день придёт напоминание сделать новую запись.",
+    "settingsScreen_loggingReminderTime": "Время для напоминания о записи",
+    "settingsScreen_defaultSymptoms": "Стандартные симптомы",
+    "settingsScreen_defaultSymptomsSubtitle": "Отображаются при каждой новой записи о цикле.\nНажмите на симптом, чтобы убрать его, или на «+» чтобы добавить новый.",
+    "settingsScreen_deleteDefaultSymptomQuestion": "Удалить «{symptom}»?",
     "@settingsScreen_deleteDefaultSymptomQuestion": {
         "description": "Question whether a symptom should be deleted.",
         "placeholders": {
@@ -560,8 +560,8 @@
             }
         }
     },
-    "settingsScreen_resetSymptomsList": "Reset Symptoms List?",
-    "settingsScreen_resetSymptomsListDescription": "This will remove all your custom symptoms and restore the original built-in list.\n\nYour existing log entries will not be changed.",
+    "settingsScreen_resetSymptomsList": "Вернуть стандартный список симптомов?",
+    "settingsScreen_resetSymptomsListDescription": "Добавленные симптомы будут удалены, а стандартные — восстановлены. \n\nСуществующие записи останутся без изменений.",
     "settingsScreen_deleteDefaultSymptomDescription": "'{symptom}' will no longer be available when logging a period.\n\n{usageCount, plural, zero{There are currently no period logs with this symptom!} one{There is already 1 period log with this symptom!\nThis log will not be changed.} other{There are {usageCount} period logs with this symptom!\nThese logs will not be changed.}}",
     "@settingsScreen_deleteDefaultSymptomDescription": {
         "description": "Question whether a symptom should be deleted.",
@@ -573,42 +573,42 @@
             "usageCount": {}
         }
     },
-    "settingsScreen_pillRegimens": "Pill Regimens",
+    "settingsScreen_pillRegimens": "Курсы приёма таблеток",
     "@settingsScreen_pillRegimens": {
         "description": "Header for the section listing all created pill regimens."
     },
-    "settingsScreen_makeActive": "Set as Active",
+    "settingsScreen_makeActive": "Выбрать основным",
     "@settingsScreen_makeActive": {
         "description": "Button to select a regimen and set it as the one currently being tracked."
     },
-    "settingsScreen_activeRegimenReminder": "Active Regimen Reminder Settings",
+    "settingsScreen_activeRegimenReminder": "Напоминания для основного курса",
     "@settingsScreen_activeRegimenReminder": {
         "description": "Header for the daily reminder settings section."
     },
-    "settingsScreen_pack": "Pack",
-    "settingsScreen_dataManagement": "Data Management",
-    "settingsScreen_deleteZone": "Delete Zone",
-    "settingsScreen_clearLogsAndPeriods": "Clear Logs & Periods",
+    "settingsScreen_pack": "Упаковка",
+    "settingsScreen_dataManagement": "Управление данными",
+    "settingsScreen_deleteZone": "Удаление данных",
+    "settingsScreen_clearLogsAndPeriods": "Очистить все записи и циклы",
     "@settingsScreen_clearLogsAndPeriods": {
         "description": "Title for the period logs data clearing section."
     },
-    "settingsScreen_clearLogsAndPeriodsSubtitle": "Deletes your entire period and symptom history.",
+    "settingsScreen_clearLogsAndPeriodsSubtitle": "Все данные о циклах и симптомах будут удалены.",
     "@settingsScreen_clearLogsAndPeriodsSubtitle": {
         "description": "Subtitle for the period logs data clearing section."
     },
-    "settingsScreen_clearPillLogs": "Clear Pill Logs",
+    "settingsScreen_clearPillLogs": "Очистить записи о приёме таблеток",
     "@settingsScreen_clearPillLogs": {
         "description": "Title for the pill logs data clearing section."
     },
-    "settingsScreen_clearPillLogsSubtitle": "Removes your pill regimen and intake history.",
+    "settingsScreen_clearPillLogsSubtitle": "Настройки курса и история приёма таблеток будут удалены.",
     "@settingsScreen_clearPillLogsSubtitle": {
         "description": "Subtitle for the pill logs data clearing section."
     },
-    "settingsScreen_clearReversibleContraceptiveLogs": "Clear Reversible Contraceptive Logs",
+    "settingsScreen_clearReversibleContraceptiveLogs": "Очистить записи о контрацепции",
     "@settingsScreen_clearReversibleContraceptiveLogs": {
         "description": "Title for the reversible contraceptive logs data clearing section."
     },
-    "settingsScreen_clearReversibleContraceptiveLogsSubtitle": "Removes your reversible contraceptive history.",
+    "settingsScreen_clearReversibleContraceptiveLogsSubtitle": "Все данные об использованных средствах контрацепции будут удалены.",
     "@settingsScreen_clearReversibleContraceptiveLogsSubtitle": {
         "description": "Subtitle for the reversible contraceptive logs data clearing section."
     },
@@ -754,22 +754,22 @@
     "periodDurationWidget_title": "Нестабильная продолжительность цикла",
     "periodDurationWidget_averagePeriod": "Средняя продолжительность цикла",
     "periodDurationWidget_period": "Период",
-    "flowIntensityWidget_flowIntensityBreakdown": "Flow Intensity Breakdown",
-    "flowIntensityWidget_noFlowDataLoggedYet": "No flow data logged yet.",
-    "painLevelWidget_noPainDataLoggedYet": "No pain data logged yet.",
-    "painLevelWidget_painLevelBreakdown": "Pain Level Breakdown",
+    "flowIntensityWidget_flowIntensityBreakdown": "Статистика по интенсивности выделений",
+    "flowIntensityWidget_noFlowDataLoggedYet": "Записей об интенсивности выделений пока нет.",
+    "painLevelWidget_noPainDataLoggedYet": "Записей об уровне боли пока нет.",
+    "painLevelWidget_painLevelBreakdown": "Статистика по уровню боли",
     "monthlyFlowChartWidget_noDataToDisplay": "Нет данных для отображения.",
-    "monthlyFlowChartWidget_cycleFlowPatterns": "Cycle Flow Patterns",
-    "monthlyFlowChartWidget_cycleFlowPatternsDescription": "Each line represents one complete cycle",
+    "monthlyFlowChartWidget_cycleFlowPatterns": "Интенсивность выделений по циклам",
+    "monthlyFlowChartWidget_cycleFlowPatternsDescription": "Каждая линия — это один полный цикл",
     "symptomFrequencyWidget_noSymptomsLoggedYet": "Симптомы еще не отмечены.",
     "symptomFrequencyWidget_mostCommonSymptoms": "Самые распространенные симптомы",
-    "journalViewWidget_logYourFirstPeriod": "Log your first period.",
-    "listViewWidget_noPeriodsLogged": "No periods logged yet.\nTap the + button to add one.",
+    "journalViewWidget_logYourFirstPeriod": "Добавить запись о цикле.",
+    "listViewWidget_noPeriodsLogged": "Записей о цикле нет.\nНажмите «+», чтобы добавить первую.",
     "listViewWidget_confirmDelete": "Подтвердите удаление",
     "listViewWidget_confirmDeleteDescription": "Вы уверены, что хотите удалить эту запись?",
-    "emptyPillStateWidget_noPillRegimenFound": "No pill regimen found.",
-    "emptyPillStateWidget_noPillRegimenFoundDescription": "Set up your pill pack in settings to start tracking.",
-    "pillStatus_pillsOfTotal": "{count, plural, =1{of 1 pill} other{of {count} pills}}",
+    "emptyPillStateWidget_noPillRegimenFound": "Курс приёма таблеток не задан.",
+    "emptyPillStateWidget_noPillRegimenFoundDescription": "Чтобы следить за приёмом таблеток, задайте курс в настройках.",
+    "pillStatus_pillsOfTotal": "{count, plural, =1{из 1 таблетки} one{из {count} таблетки} few{из {count} таблеток} many{из {count} таблеток} other{из {count} таблеток}}",
     "@pillStatus_pillsOfTotal": {
         "description": "A label showing the total number of pills.",
         "placeholders": {
@@ -802,9 +802,9 @@
     "symptomEntrySheet_symptomsOptional": "Симптомы (опционально)",
     "periodDetailsSheet_symptoms": "Симптомы",
     "periodDetailsSheet_flow": "Выделения",
-    "reversibleContraceptiveEntrySheet_logReversibleContraceptiveDetails": "Log Contraceptive Details",
-    "sanitaryEntrySheet_logSanitaryProduct": "Log Sanitary Product",
-    "sanitaryEntrySheet_setReminderDuration": "Set Reminder Duration",
+    "reversibleContraceptiveEntrySheet_logReversibleContraceptiveDetails": "Отметить средство контрацепции",
+    "sanitaryEntrySheet_logSanitaryProduct": "Отметить средство гигиены",
+    "sanitaryEntrySheet_setReminderDuration": "Установить длительность напоминания",
     "sanitaryEntrySheet_maxDuration": "Максимум: {hours} ч",
     "@sanitaryEntrySheet_maxDuration": {
         "description": "Label showing the maximum duration for the selected sanitary product type.",
