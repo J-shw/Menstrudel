@@ -163,7 +163,7 @@
     "sexType_manual": "Ручной",
     "sexParticipation_solo": "Соло",
     "sexParticipation_partner": "Партнёрский",
-    "sexParticipation_group": "Group",
+    "sexParticipation_group": "Группа",
     "userGoal_general": "Общее состояние здоровья",
     "@userGoal_general": {
         "description": "For users tracking periods for general health."
@@ -394,7 +394,7 @@
         }
     },
     "pillScreen_pillForTodayMarkedAsTaken": "Таблетка на сегодня отмечена как принятая.",
-    "pillScreen_pillForTodayMarkedAsSkipped": "Pill for today marked as skipped.",
+    "pillScreen_pillForTodayMarkedAsSkipped": "Таблетка на сегодня отмечена как пропущенная.",
     "reversibleContraceptiveScreen_noRecordsFound": "Записей не найдено.",
     "reversibleContraceptiveScreen_history": "История ({history})",
     "@reversibleContraceptiveScreen_history": {
@@ -416,10 +416,10 @@
             }
         }
     },
-    "reversibleContraceptiveScreen_activeReversibleContraceptivesDescription": "Currently monitored reversible contraceptive entries.",
-    "reversibleContraceptiveScreen_noActiveRecords": "No reversible contraceptive is currently active. Please log a new entry.",
-    "reversibleContraceptiveScreen_noHistoryRecords": "No past or overdue reversible contraceptive records found.",
-    "sanitaryProductsScreen_noSanitaryProductRecordsFound": "No sanitary product records found.",
+    "reversibleContraceptiveScreen_activeReversibleContraceptivesDescription": "В настоящее время отслеживаются записи о применении контрацептивов.",
+    "reversibleContraceptiveScreen_noActiveRecords": "В настоящее время контрацепция не используется. Пожалуйста, внесите новую запись.",
+    "reversibleContraceptiveScreen_noHistoryRecords": "Записи о применении контрацептивов не найдены.",
+    "sanitaryProductsScreen_noSanitaryProductRecordsFound": "Записи о применении гигиенических средств не найдены.",
     "sanitaryProductsScreen_history": "История ({history})",
     "@sanitaryProductsScreen_history": {
         "description": "The total sanitary product history count.",
@@ -430,7 +430,7 @@
             }
         }
     },
-    "sanitaryProductsScreen_noHistoryRecords": "No past sanitary product records found.",
+    "sanitaryProductsScreen_noHistoryRecords": "Не найдено записей о применении гигиенических средств в прошлом.",
     "sanitaryProductsScreen_activeProduct": "Активность {activeType}",
     "@sanitaryProductsScreen_activeProduct": {
         "description": "Label showing the type of active sanitary product.",
@@ -441,7 +441,7 @@
             }
         }
     },
-    "sanitaryProductsScreen_changeDueAt": "Change Due At {time}",
+    "sanitaryProductsScreen_changeDueAt": "Срок замены {time}",
     "@sanitaryProductsScreen_changeDueAt": {
         "description": "Label showing the time when the sanitary product needs to be changed.",
         "placeholders": {
@@ -451,7 +451,7 @@
             }
         }
     },
-    "sexActivityScreen_noSexActivityRecordsFound": "No sex activity records found.",
+    "sexActivityScreen_noSexActivityRecordsFound": "Записи о сексуальной активности не найдены.",
     "sexActivityScreen_history": "История ({history})",
     "@sexActivityScreen_history": {
         "description": "The total sex activity history count.",
@@ -478,11 +478,11 @@
     "@sexActivityScreen_activityTrend": {
         "description": "Title for the sexual activity trend chart."
     },
-    "sexActivityScreen_activityDistribution": "Activity Distribution",
+    "sexActivityScreen_activityDistribution": "Распределение активности",
     "@sexActivityScreen_activityDistribution": {
         "description": "Title for the sex activity distribution chart."
     },
-    "sexActivityScreen_protectionDistribution": "Protection Distribution",
+    "sexActivityScreen_protectionDistribution": "Распределение средств защиты",
     "@sexActivityScreen_protectionDistribution": {
         "description": "Title for the sexual protection distribution chart."
     },
@@ -498,12 +498,12 @@
     },
     "settingsScreen_appGoal": "Цель приложения",
     "settingsScreen_profileUpdated": "Профиль обновлён успешно",
-    "settingsScreen_selectHistoryView": "Select History View",
-    "settingsScreen_deleteRegimen_question": "Delete Regimen?",
-    "settingsScreen_deleteRegimenDescription": "This will delete your current pill pack settings and all associated pill logs. This cannot be undone.",
-    "settingsScreen_allLogsHaveBeenCleared": "All logs have been cleared.",
+    "settingsScreen_selectHistoryView": "Выбрать просмотр истории",
+    "settingsScreen_deleteRegimen_question": "Удалить режим?",
+    "settingsScreen_deleteRegimenDescription": "Это приведет к удалению ваших текущих настроек приема таблеток и всех связанных с ними журналов приема. Отменить это действие невозможно.",
+    "settingsScreen_allLogsHaveBeenCleared": "Все журналы удалены.",
     "settingsScreen_clearAllLogs_question": "Очистить все журналы?",
-    "settingsScreen_deleteAllLogsDescription": "This will permanently delete all your period logs. Your app settings will not be affected.",
+    "settingsScreen_deleteAllLogsDescription": "Это приведет к безвозвратному удалению всех журналов учета менструаций.  Настройки приложения не изменятся.",
     "settingsScreen_appearance": "Внешний вид",
     "settingsScreen_historyViewStyle": "Стиль отображения истории",
     "settingsScreen_appTheme": "Тема приложения",
@@ -514,43 +514,43 @@
     "settingsScreen_useWallpaperColors": "Использовать цвета обоев",
     "settingsScreen_themeColor": "Цвет темы",
     "settingsScreen_pickAColor": "Выбрать цвет",
-    "settingsScreen_view": "View",
-    "settingsScreen_birthControl": "Birth Control",
+    "settingsScreen_view": "Вид",
+    "settingsScreen_birthControl": "Противозачаточные средства",
     "settingsScreen_enablePillTracking": "Включить отслеживание таблеток",
-    "settingsScreen_pillDescription": "Track your daily pill intake and get reminders.",
-    "settingsScreen_setUpPillRegimen": "Set Up Pill Regimen",
-    "settingsScreen_trackYourDailyPillIntake": "Track Your Daily Pill Intake",
-    "settingsScreen_dailyPillReminder": "Daily Pill Reminder",
-    "settingsScreen_reminderTime": "Reminder Time",
-    "settingsScreen_cycleNotificationsAndPredictions": "Cycle Notifications & Predictions",
+    "settingsScreen_pillDescription": "Отслеживайте ежедневный прием таблеток и получайте напоминания.",
+    "settingsScreen_setUpPillRegimen": "Настроить режим приема таблеток",
+    "settingsScreen_trackYourDailyPillIntake": "Отслеживайте ежедневный прием таблеток",
+    "settingsScreen_dailyPillReminder": "Ежедневное напоминание о приеме таблеток",
+    "settingsScreen_reminderTime": "Время напоминания",
+    "settingsScreen_cycleNotificationsAndPredictions": "Уведомления и прогнозы о цикле",
     "@settingsScreen_cycleNotificationsAndPredictions": {
         "description": "Header for the cycle notifications and predictions section"
     },
-    "settingsScreen_enablePhasePredictions": "Enable Phase Predictions",
-    "settingsScreen_displayFertileChance": "Display Fertile Chance",
-    "settingsScreen_displayFertileWindowOnCalendar": "Display Fertile Window on Calendar",
-    "settingsScreen_notificationTime": "Notification Time",
-    "settingsScreen_remindMeBefore": "Remind Me Before",
-    "settingsScreen_remindMeAfter": "Remind Me After",
-    "settingsScreen_upcomingPeriodReminder": "Upcoming Period Reminder",
-    "settingsScreen_overduePeriodReminder": "Overdue Period Reminder",
-    "settingsScreen_fertileWindowReminder": "Fertile Window Reminder",
-    "settingsScreen_ovulationDayReminder": "Ovulation Day Reminder",
-    "settingsScreen_enableReversibleContraceptiveTracking": "Enable Reversible Contraceptive Tracking",
-    "settingsScreen_reversibleContraceptiveDescription": "Track Reversible Contraceptives.",
-    "settingsScreen_reversibleContraceptiveType": "Contraceptive Type",
-    "settingsScreen_setDuration": "Set Duration",
-    "settingsScreen_reversibleContraceptiveDuration": "Contraceptive Replacement Duration",
-    "settingsScreen_enableReversibleContraceptiveReminder": "Enable Contraceptive Reminder",
-    "settingsScreen_currentDuration": "Current Duration",
-    "settingsScreen_durationInDays": "Duration (Days)",
-    "settingsScreen_LoggingScreen": "Logging",
+    "settingsScreen_enablePhasePredictions": "Включить прогнозы фаз",
+    "settingsScreen_displayFertileChance": "Показать вероятность зачатия",
+    "settingsScreen_displayFertileWindowOnCalendar": "Показать окно фертильности в календаре",
+    "settingsScreen_notificationTime": "Время уведомления",
+    "settingsScreen_remindMeBefore": "Напомнить мне перед",
+    "settingsScreen_remindMeAfter": "Напомнить после",
+    "settingsScreen_upcomingPeriodReminder": "Напоминание о предстоящем периоде",
+    "settingsScreen_overduePeriodReminder": "Напоминание о просроченном периоде",
+    "settingsScreen_fertileWindowReminder": "Напоминание об окне фертильности",
+    "settingsScreen_ovulationDayReminder": "Напоминание о дне овуляции",
+    "settingsScreen_enableReversibleContraceptiveTracking": "Включить отслеживание средств контрацепции",
+    "settingsScreen_reversibleContraceptiveDescription": "Отслеживать средства контрацепции.",
+    "settingsScreen_reversibleContraceptiveType": "Тип контрацепции",
+    "settingsScreen_setDuration": "Установить продолжительность",
+    "settingsScreen_reversibleContraceptiveDuration": "Продолжительность приема контрацептива",
+    "settingsScreen_enableReversibleContraceptiveReminder": "Включить напоминание о приеме контрацептива",
+    "settingsScreen_currentDuration": "Текущая продолжительность",
+    "settingsScreen_durationInDays": "Продолжительность (дни)",
+    "settingsScreen_LoggingScreen": "Записи",
     "settingsScreen_enableLoggingReminders": "Напоминания о записях",
     "settingsScreen_loggingReminderDescription": "Если отметить день с выделениями, на следующий день придёт напоминание сделать новую запись.",
     "settingsScreen_loggingReminderTime": "Время для напоминания о записи",
     "settingsScreen_defaultSymptoms": "Стандартные симптомы",
     "settingsScreen_defaultSymptomsSubtitle": "Отображаются при каждой новой записи о цикле.\nНажмите на симптом, чтобы убрать его, или на «+» чтобы добавить новый.",
-    "settingsScreen_deleteDefaultSymptomQuestion": "Удалить «{symptom}»?",
+    "settingsScreen_deleteDefaultSymptomQuestion": "Удалить '{symptom}'?",
     "@settingsScreen_deleteDefaultSymptomQuestion": {
         "description": "Question whether a symptom should be deleted.",
         "placeholders": {
@@ -560,9 +560,9 @@
             }
         }
     },
-    "settingsScreen_resetSymptomsList": "Вернуть стандартный список симптомов?",
+    "settingsScreen_resetSymptomsList": "Сбросить список симптомов?",
     "settingsScreen_resetSymptomsListDescription": "Добавленные симптомы будут удалены, а стандартные — восстановлены. \n\nСуществующие записи останутся без изменений.",
-    "settingsScreen_deleteDefaultSymptomDescription": "'{symptom}' will no longer be available when logging a period.\n\n{usageCount, plural, zero{There are currently no period logs with this symptom!} one{There is already 1 period log with this symptom!\nThis log will not be changed.} other{There are {usageCount} period logs with this symptom!\nThese logs will not be changed.}}",
+    "settingsScreen_deleteDefaultSymptomDescription": "'{symptom}' не будет записан в записи текущего периода.\n\n{usageCount, plural, zero{В настоящее время нет записей с этим симптомом!} one{Уже есть 1 запись цикла с этим симптомом! Эта запись не будет изменена.} other{Существует {usageCount} записей о периодах с этим симптомом!\nЭта запись не будет изменена.}}",
     "@settingsScreen_deleteDefaultSymptomDescription": {
         "description": "Question whether a symptom should be deleted.",
         "placeholders": {
@@ -659,7 +659,7 @@
     "settingsScreen_importDataSubtitle": "Перезаписать существующие данные.",
     "settingsScreen_importSuccessful": "Данные успешно импортированы.",
     "settingsScreen_importFailed": "Не удалось импортировать данные. Пожалуйста, попробуйте еще раз.",
-    "settingsScreen_importErrorGeneral": "Не удалось импортировать данные.  Убедитесь, что файл сохранен локально.",
+    "settingsScreen_importErrorGeneral": "Не удалось импортировать данные. Убедитесь, что файл сохранен локально.",
     "@settingsScreen_importErrorGeneral": {
         "description": "General message when file import fails for unknown reasons."
     },
