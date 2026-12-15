@@ -219,7 +219,7 @@
     "@notification_periodTitle": {
         "description": "Title for the upcoming period notification."
     },
-    "notification_periodBody": "{count, plural, =1{Your next period is estimated to start in 1 day.} other{Your next period is estimated to start in {count} days.}}",
+    "notification_periodBody": "{count, plural, =1{Ваш следующий цикл начнется через 1 день.} other {Ваш следующий цикл начнется через {count} дней.}}",
     "@notification_periodBody": {
         "description": "Body for the upcoming period notification.",
         "placeholders": {
@@ -232,7 +232,7 @@
     "@notification_periodOverdueTitle": {
         "description": "Title for the overdue period notification."
     },
-    "notification_periodOverdueBody": "{count, plural, =1{Your next period is overdue by 1 day.} other{Your next period is overdue by {count} days.}}",
+    "notification_periodOverdueBody": "{count, plural, =1{Ваша следующая менструация задерживается на 1 день.}other {Ваша следующая менструация задерживается на {count} дней.}}",
     "@notification_periodOverdueBody": {
         "description": "Body for the overdue period notification.",
         "placeholders": {
@@ -253,7 +253,7 @@
     "@notification_reversibleContraceptiveTitle": {
         "description": "Title for the Reversible Contraceptive reminder notification."
     },
-    "notification_reversibleContraceptiveBody": "{type} is due for renewal in {days} {days, plural, =1{day} other{days}}.",
+    "notification_reversibleContraceptiveBody": "{type} срок действия истекает через {days} {days, plural, =1{день} other {дней}}.",
     "@notification_reversibleContraceptiveBody": {
         "description": "The body of the Reversible Contraceptive reminder notification, indicating the type and days until renewal.",
         "placeholders": {
@@ -281,7 +281,7 @@
     "@notification_fertileWindowTitle": {
         "description": "Title for the fertile window notification."
     },
-    "notification_fertileWindowBody": "{count, plural, =1{Your next fertile window is estimated to start in 1 day.} other{Your next fertile window is estimated to start in {count} days.}}",
+    "notification_fertileWindowBody": "{count, plural, =1{По нашим расчетам, ваше следующее окно фертильности наступит через 1 день.} other{По нашим расчетам, ваше следующее окно фертильности наступит через {count} дней.}}",
     "@notification_fertileWindowBody": {
         "description": "Body for the upcoming fertile window notification.",
         "placeholders": {
@@ -294,7 +294,7 @@
     "@notification_ovulationDayReminderTitle": {
         "description": "Title for the ovulation day notification."
     },
-    "notification_ovulationDayReminderBody": "{count, plural, =1{Your next ovulation day is estimated to start in 1 day.} other{Your next ovulation day is estimated to start in {count} days.}}",
+    "notification_ovulationDayReminderBody": "{count, plural, =1{Ваша следующая овуляция наступит предположительно через 1 день.} other{Ваша следующая овуляция наступит предположительно через {count} дней.}}",
     "@notification_ovulationDayReminderBody": {
         "description": "Body for the upcoming ovulation day notification.",
         "placeholders": {
@@ -319,7 +319,7 @@
     "@onBoardingScreen_privacyPolicy": {
         "description": "Link text to the privacy policy on the onboarding screen."
     },
-    "onboardingScreen_profileTitle": "About You",
+    "onboardingScreen_profileTitle": "О вас",
     "@onboardingScreen_profileTitle": {
         "description": "Title for the profile onboarding screen."
     },
@@ -343,7 +343,7 @@
     "@onboardingScreen_goalDescription": {
         "description": "Description for the goal onboarding screen."
     },
-    "onboardingScreen_contraceptionHint": "Note: You can enable Pill or Reversible Contraception tracking later in the app settings under '{sectionName}' if wanted.",
+    "onboardingScreen_contraceptionHint": "Примечание: при желании вы можете включить отслеживание приема противозачаточных таблеток или обратимых контрацептивов в настройках приложения в разделе '{sectionName}'.",
     "@onboardingScreen_contraceptionHint": {
         "description": "Hint for birth control settings",
         "placeholders": {
@@ -384,7 +384,7 @@
     "logScreen_logAtLeastTwoPeriods": "Укажите как минимум два цикла, чтобы определить дату начала следующего.",
     "logScreen_nextPeriodEstimate": "Следующий цикл",
     "logScreen_periodDueToday": "Цикл должен начаться сегодня",
-    "logScreen_periodOverdueBy": "{count, plural, =1{Period overdue by 1 day} other{Period overdue by {count} days}}",
+    "logScreen_periodOverdueBy": "{count, plural, =1{Цикл задерживается на 1 день} other{Цикл задерживается на {count} дней}}",
     "@logScreen_periodOverdueBy": {
         "description": "A label showing the total number of days period is overdue.",
         "placeholders": {
@@ -503,7 +503,7 @@
     "settingsScreen_deleteRegimenDescription": "Это приведет к удалению ваших текущих настроек приема таблеток и всех связанных с ними журналов приема. Отменить это действие невозможно.",
     "settingsScreen_allLogsHaveBeenCleared": "Все журналы удалены.",
     "settingsScreen_clearAllLogs_question": "Очистить все журналы?",
-    "settingsScreen_deleteAllLogsDescription": "Это приведет к безвозвратному удалению всех журналов учета менструаций.  Настройки приложения не изменятся.",
+    "settingsScreen_deleteAllLogsDescription": "Это приведет к безвозвратному удалению всех журналов учета менструаций. Настройки приложения не изменятся.",
     "settingsScreen_appearance": "Внешний вид",
     "settingsScreen_historyViewStyle": "Стиль отображения истории",
     "settingsScreen_appTheme": "Тема приложения",
@@ -657,7 +657,7 @@
     "settingsScreen_exportDataTitle": "Экспорт данных",
     "settingsScreen_importDataTitle": "Импорт данных",
     "settingsScreen_importDataSubtitle": "Перезаписать существующие данные.",
-    "settingsScreen_importSuccessful": "Данные успешно импортированы.",
+    "settingsScreen_importSuccessful": "Данные успешно импортированы!",
     "settingsScreen_importFailed": "Не удалось импортировать данные. Пожалуйста, попробуйте еще раз.",
     "settingsScreen_importErrorGeneral": "Не удалось импортировать данные. Убедитесь, что файл сохранен локально.",
     "@settingsScreen_importErrorGeneral": {
