@@ -23,6 +23,7 @@ class _PillsScreenState extends State<PillsScreen> {
   bool _isLoading = true;
   PillRegimen? _activeRegimen;
   List<PillIntake> _intakes = [];
+  DateTime _packStart = DateTime.now();
   int _currentPillNumberInCycle = 0;
   int _selectedPillNumber = 0;
 
@@ -67,22 +68,16 @@ class _PillsScreenState extends State<PillsScreen> {
     setState(() { _isLoading = true; });
     final regimen = await pillsRepo.readActivePillRegimen();
     if (regimen != null) {
-      final intakes = await pillsRepo.readIntakesForRegimen(regimen.id!);
-
       final now = DateTime.now();
-      final totalCycleLength = regimen.activePills + regimen.placeboPills;
+      final packStart = regimen.packStartOn(now);
+      final currentPillNumber = regimen.pillNumberOn(now);
+      final intakes = await pillsRepo.readIntakesForRegimen(regimen.id!, packStart: packStart);
 
-      int currentPillNumber;
-      if (regimen.startDate.isAfter(now)) {
-        currentPillNumber = 0; 
-      } else {
-        final cycleDayIndex = now.difference(regimen.startDate).inDays; 
-        currentPillNumber = (cycleDayIndex % totalCycleLength) + 1;
-      }
       if (mounted) {
         setState(() {
           _activeRegimen = regimen;
           _intakes = intakes;
+          _packStart = packStart;
           _currentPillNumberInCycle = currentPillNumber;
           _selectedPillNumber = currentPillNumber;
         });
@@ -99,13 +94,16 @@ class _PillsScreenState extends State<PillsScreen> {
     });
   }
 
+  /// The day in the current pack on which [pillNumber] is due.
+  DateTime _scheduledDateFor(int pillNumber) =>
+      DateTime(_packStart.year, _packStart.month, _packStart.day + pillNumber - 1);
+
   Future<void> _takePill() async {
     if (_activeRegimen == null) return;
 
     final pillNumberToLog = _selectedPillNumber; 
 
-    final cycleDayOffset = (pillNumberToLog - 1);
-    final scheduledDate = _activeRegimen!.startDate.add(Duration(days: cycleDayOffset));
+    final scheduledDate = _scheduledDateFor(pillNumberToLog);
 
     final newIntake = PillIntake(
       regimenId: _activeRegimen!.id!,
@@ -115,7 +113,7 @@ class _PillsScreenState extends State<PillsScreen> {
       pillNumberInCycle: pillNumberToLog,
     );
 
-    await pillsRepo.createOrUpdatePillIntake(newIntake);
+    await pillsRepo.createOrUpdatePillIntake(newIntake, packStart: _packStart);
 
     if (pillNumberToLog == _currentPillNumberInCycle) {
       _setTomorrowsPillReminders();
@@ -140,9 +138,7 @@ class _PillsScreenState extends State<PillsScreen> {
 
     final selectedPillNumber = _selectedPillNumber;
 
-    final cycleDayOffset = (selectedPillNumber - 1);
-    final scheduledDate = _activeRegimen!.startDate.add(Duration(days: cycleDayOffset));
-
+    final scheduledDate = _scheduledDateFor(selectedPillNumber);
 
     final newIntake = PillIntake(
       regimenId: _activeRegimen!.id!,
@@ -152,7 +148,7 @@ class _PillsScreenState extends State<PillsScreen> {
       pillNumberInCycle: selectedPillNumber,
     );
 
-    await pillsRepo.createOrUpdatePillIntake(newIntake);
+    await pillsRepo.createOrUpdatePillIntake(newIntake, packStart: _packStart);
 
     if (selectedPillNumber == _currentPillNumberInCycle) {
       _setTomorrowsPillReminders();
@@ -176,7 +172,7 @@ class _PillsScreenState extends State<PillsScreen> {
 
     final activeRegimenId = _activeRegimen!.id!;
 
-    await pillsRepo.deletePillIntakeByDay(activeRegimenId, selectedPillNumber);
+    await pillsRepo.deletePillIntakeByDay(activeRegimenId, selectedPillNumber, packStart: _packStart);
 
     final pillReminder = await pillsRepo.readReminderForRegimen(_activeRegimen!.id!);
     bool pillNotificationsEnabled = false;

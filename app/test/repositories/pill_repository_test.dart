@@ -16,6 +16,8 @@ void main() {
     late PillsRepository repository;
     late AppDatabase dbProvider;
 
+    final packStart = DateTime(2025, 9, 1);
+
     // Helper models using your final classes
     final regimenA = PillRegimen(name: 'Regimen A', activePills: 21, placeboPills: 7, startDate: DateTime(2025, 9, 1), isActive: true);
     final regimenB = PillRegimen(name: 'Regimen B', activePills: 28, placeboPills: 0, startDate: DateTime(2025, 9, 1), isActive: true);
@@ -74,7 +76,7 @@ void main() {
           pillNumberInCycle: 1,
         );
         
-        final createdIntake = await repository.createOrUpdatePillIntake(intake);
+        final createdIntake = await repository.createOrUpdatePillIntake(intake, packStart: packStart);
         expect(createdIntake.id, isNotNull);
         expect(createdIntake.status, PillIntakeStatus.taken);
       });
@@ -83,9 +85,9 @@ void main() {
         final createdRegimenA = await repository.createPillRegimen(regimenA);
         final createdRegimenB = await repository.createPillRegimen(regimenB);
 
-        await repository.createOrUpdatePillIntake(PillIntake(regimenId: createdRegimenA.id!, takenAt: DateTime.now(), scheduledDate: DateTime(2025, 9, 1), status: PillIntakeStatus.taken, pillNumberInCycle: 1));
-        await repository.createOrUpdatePillIntake(PillIntake(regimenId: createdRegimenB.id!, takenAt: DateTime.now(), scheduledDate: DateTime(2025, 9, 1), status: PillIntakeStatus.taken, pillNumberInCycle: 1));
-        await repository.createOrUpdatePillIntake(PillIntake(regimenId: createdRegimenA.id!, takenAt: DateTime.now(), scheduledDate: DateTime(2025, 9, 2), status: PillIntakeStatus.skipped, pillNumberInCycle: 2));
+        await repository.createOrUpdatePillIntake(PillIntake(regimenId: createdRegimenA.id!, takenAt: DateTime.now(), scheduledDate: DateTime(2025, 9, 1), status: PillIntakeStatus.taken, pillNumberInCycle: 1), packStart: packStart);
+        await repository.createOrUpdatePillIntake(PillIntake(regimenId: createdRegimenB.id!, takenAt: DateTime.now(), scheduledDate: DateTime(2025, 9, 1), status: PillIntakeStatus.taken, pillNumberInCycle: 1), packStart: packStart);
+        await repository.createOrUpdatePillIntake(PillIntake(regimenId: createdRegimenA.id!, takenAt: DateTime.now(), scheduledDate: DateTime(2025, 9, 2), status: PillIntakeStatus.skipped, pillNumberInCycle: 2), packStart: packStart);
 
         final intakes = await repository.readIntakesForRegimen(createdRegimenA.id!);
         expect(intakes.length, 2);
@@ -96,6 +98,27 @@ void main() {
         final regimen = await repository.createPillRegimen(regimenA);
         final intakes = await repository.readIntakesForRegimen(regimen.id!);
         expect(intakes, isEmpty);
+      });
+
+      test('logging and undoing a pill leaves the same pill of an earlier pack untouched', () async {
+        final regimen = await repository.createPillRegimen(regimenA);
+        final secondPackStart = DateTime(2025, 9, 29);
+        PillIntake pillOne(DateTime date) => PillIntake(
+          regimenId: regimen.id!,
+          takenAt: date,
+          scheduledDate: date,
+          status: PillIntakeStatus.taken,
+          pillNumberInCycle: 1,
+        );
+
+        await repository.createOrUpdatePillIntake(pillOne(packStart), packStart: packStart);
+        await repository.createOrUpdatePillIntake(pillOne(secondPackStart), packStart: secondPackStart);
+        expect(await repository.readIntakesForRegimen(regimen.id!), hasLength(2));
+        expect(await repository.readIntakesForRegimen(regimen.id!, packStart: secondPackStart), hasLength(1));
+
+        await repository.deletePillIntakeByDay(regimen.id!, 1, packStart: secondPackStart);
+        final remaining = await repository.readIntakesForRegimen(regimen.id!);
+        expect(remaining.single.takenAt, packStart);
       });
     });
 
@@ -135,7 +158,7 @@ void main() {
     group('Data Integrity and Relationships', () {
       test('deletePillRegimen does not delete associated intakes', () async {
         final regimen = await repository.createPillRegimen(regimenA);
-        await repository.createOrUpdatePillIntake(PillIntake(regimenId: regimen.id!, takenAt: DateTime.now(), scheduledDate: DateTime(2025, 9, 1), status: PillIntakeStatus.taken, pillNumberInCycle: 1));
+        await repository.createOrUpdatePillIntake(PillIntake(regimenId: regimen.id!, takenAt: DateTime.now(), scheduledDate: DateTime(2025, 9, 1), status: PillIntakeStatus.taken, pillNumberInCycle: 1), packStart: packStart);
         await repository.deletePillRegimen(regimen.id!);
         final intakes = await repository.readIntakesForRegimen(regimen.id!);
         expect(intakes, isNotEmpty);
