@@ -25,6 +25,7 @@ Tests for creating and reading `PillIntake` records.
 | `createPillIntake successfully adds a record` | Verifies that a single pill intake can be successfully saved to the database. |
 | `readIntakesForRegimen returns only intakes for the specified regimen` | Confirms that the method correctly filters intakes and only returns those belonging to the given regimen ID. |
 | `readIntakesForRegimen returns an empty list for a regimen with no intakes` | Ensures the method returns an empty list instead of `null` or an error if no intakes are found for a regimen. |
+| `logging and undoing a pill leaves the same pill of an earlier pack untouched` | Verifies that each pack of a repeating regimen keeps its own records. |
 
 ---
 ## Pill Reminder (Upsert Logic)

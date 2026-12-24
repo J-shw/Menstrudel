@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 class PillsRepository {
   final dbProvider = AppDatabase.instance;
   static const String _whereRegimenId = 'regimen_id = ?';
+  static const String _wherePillInPack = 'regimen_id = ? AND pill_number_in_cycle = ? AND taken_at >= ?';
 
   late final Manager manager;
 
@@ -29,14 +30,15 @@ class PillsRepository {
     );
   }
 
-  /// Deletes a pill entry from provide regimenID using pillNumberInCycle
-  Future<void> deletePillIntakeByDay(int regimenId, int pillNumberInCycle) async {
+  /// Deletes a pill entry from provide regimenID using pillNumberInCycle.
+  /// Only entries logged since [packStart] are considered, so earlier packs are kept.
+  Future<void> deletePillIntakeByDay(int regimenId, int pillNumberInCycle, {required DateTime packStart}) async {
     final db = await dbProvider.database;
     
     final List<Map<String, dynamic>> intake = await db.query(
       'PillIntake',
-      where: 'regimen_id = ? AND pill_number_in_cycle = ?',
-      whereArgs: [regimenId, pillNumberInCycle],
+      where: _wherePillInPack,
+      whereArgs: [regimenId, pillNumberInCycle, packStart.toIso8601String()],
       limit: 1,
     );
 
@@ -51,13 +53,14 @@ class PillsRepository {
   }
 
   /// Creates a new pill intake record or updates an existing one for the same regimen/pill number.
-  Future<PillIntake> createOrUpdatePillIntake(PillIntake intake) async {
+  /// Only entries logged since [packStart] are updated, so earlier packs are kept.
+  Future<PillIntake> createOrUpdatePillIntake(PillIntake intake, {required DateTime packStart}) async {
     final db = await dbProvider.database;
     
     final existingIntakes = await db.query(
       'PillIntake',
-      where: 'regimen_id = ? AND pill_number_in_cycle = ?',
-      whereArgs: [intake.regimenId, intake.pillNumberInCycle],
+      where: _wherePillInPack,
+      whereArgs: [intake.regimenId, intake.pillNumberInCycle, packStart.toIso8601String()],
       limit: 1,
     );
 
@@ -124,12 +127,13 @@ class PillsRepository {
     return null;
   }
 
-  Future<List<PillIntake>> readIntakesForRegimen(int regimenId) async {
+  /// Reads the intakes of a regimen, or only those logged since [packStart] if given.
+  Future<List<PillIntake>> readIntakesForRegimen(int regimenId, {DateTime? packStart}) async {
     final db = await dbProvider.database;
     final result = await db.query(
       'PillIntake',
-      where: _whereRegimenId,
-      whereArgs: [regimenId],
+      where: packStart == null ? _whereRegimenId : '$_whereRegimenId AND taken_at >= ?',
+      whereArgs: [regimenId, if (packStart != null) packStart.toIso8601String()],
     );
     return result.map((json) => PillIntake.fromMap(json)).toList();
   }
